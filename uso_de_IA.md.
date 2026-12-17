@@ -30,3 +30,113 @@ Se utilizaron atributos `class` e `id` para identificar los elementos y permitir
 También se utilizaron elementos como `<span>` para agrupar fragmentos de texto, por ejemplo, el nombre de la aplicación y su descripción.
 
 Finalmente, se definieron los botones y controles que permiten al usuario interactuar con la aplicación, como generar paletas, seleccionar la cantidad de colores y cambiar el formato de visualización.
+## 4. Estilos CSS
+
+Para desarrollar la parte visual de ColorFly Studio se utilizó CSS, con el objetivo de establecer una identidad gráfica coherente y controlar la distribución, el tamaño, los colores y la apariencia de los elementos de la aplicación.
+
+### 4.1. Variables globales y configuración inicial
+
+Se utilizó `:root` para declarar variables globales de CSS que pueden reutilizarse en diferentes partes de la aplicación. Los nombres de estas variables comienzan con dos guiones (`--`) y, para utilizarlas dentro de una regla CSS, se emplea la función `var()`.
+
+Por ejemplo:
+
+```css
+:root {
+    --color-background: #F8F3ED;
+    --color-primary: #B76E79;
+    --color-dark: #542B3A;
+}
+```
+
+```css
+background-color: var(--color-background);
+```
+
+El propósito de utilizar variables es mantener una identidad visual consistente y evitar tener que escribir los mismos valores de color repetidamente en diferentes partes del código.
+
+También se estableció `box-sizing: border-box`, que permite incluir el `padding` y los bordes dentro de las dimensiones totales de cada elemento. Esto facilita el control del tamaño de los elementos y ayuda a mantener una distribución más uniforme.
+
+### 4.2. Estilos generales y encabezado
+
+El elemento `body` contiene el contenido visible de la página. Dentro de sus propiedades principales se establecieron:
+
+- `background-color`: define el color de fondo de la página.
+- `color`: establece el color predeterminado del texto.
+- `font-family`: define la tipografía utilizada.
+- `margin` y `padding`: se establecieron en `0` para eliminar los espacios predeterminados que aplica el navegador. De esta manera, se mantiene un mayor control sobre la distribución de los elementos.
+
+Para el encabezado (`header`), se utilizó `text-align: center` para centrar el contenido. También se definieron valores de `padding` para controlar el espacio interno y mantener una separación adecuada respecto a los demás elementos de la aplicación.
+
+De forma similar, se estilizaron el nombre de la marca (`brand-name`) y el subtítulo (`brand-tagline`). Se definieron sus tamaños, colores y pesos tipográficos para mantener la identidad visual del proyecto. Además, se utilizó `letter-spacing` en el subtítulo para controlar la separación entre las letras.
+
+### 4.3. Distribución del contenido principal
+
+Para organizar el contenido principal se utilizaron las propiedades `max-width`, `margin` y `padding`.
+
+El uso de `max-width` permite establecer un ancho máximo para el contenido, mientras que `margin: 0 auto` permite centrarlo horizontalmente. Esto evita que los elementos se extiendan demasiado en pantallas grandes.
+
+La sección principal de generación de paletas (`palette-generator`) también utiliza alineación centrada y márgenes para mantener una distribución equilibrada entre el título, la descripción y los controles.
+
+### 4.4. Controles de selección y Flexbox
+
+Para organizar los controles de la aplicación se utilizó Flexbox mediante propiedades como:
+
+- `display: flex`: activa el modelo de distribución Flexbox.
+- `align-items`: controla la alineación de los elementos en el eje transversal.
+- `justify-content`: distribuye los elementos a lo largo del eje principal.
+- `flex-wrap: wrap`: permite que los elementos pasen a una nueva línea cuando no hay suficiente espacio.
+- `gap`: establece la separación entre los elementos.
+
+Estas propiedades se utilizaron para organizar los controles de selección de cantidad de colores, formato de visualización y el botón de generación de paletas.
+
+También se utilizó `flex-direction: column` en algunos grupos de controles para organizar sus etiquetas y campos verticalmente.
+
+Para el selector de formato se utilizaron los elementos `fieldset` y `legend`, que permiten agrupar opciones relacionadas y proporcionar una estructura semántica más clara.
+
+### 4.5. Botones e interacción visual
+
+Se definieron estilos generales para los botones, incluyendo dimensiones mínimas, espacios internos, bordes redondeados y tamaño de fuente.
+
+Se utilizaron diferentes clases para distinguir los botones principales de los secundarios:
+
+- `.primary-button`: utilizado para acciones principales, como generar una nueva paleta.
+- `.secondary-button`: utilizado para acciones complementarias.
+
+También se incorporaron efectos visuales mediante `:hover`, que permiten modificar la apariencia de los botones cuando el usuario coloca el cursor sobre ellos.
+
+La propiedad `transition` permite que algunos cambios visuales ocurran de manera gradual, mientras que `transform: translateY(-1px)` genera un pequeño movimiento hacia arriba al pasar el cursor sobre el botón.
+
+Para mejorar la accesibilidad se utilizó `:focus-visible`, que muestra un contorno cuando un elemento interactivo recibe el foco mediante el teclado. Esto facilita la navegación sin necesidad de utilizar el ratón.
+
+### 4.6. Contenedores y tarjetas de colores
+
+Para mostrar las paletas generadas se utilizó CSS Grid mediante la propiedad `display: grid`.
+
+La regla `grid-template-columns: repeat(3, minmax(0, 1fr))` permite distribuir las tarjetas en tres columnas de igual proporción. La propiedad `gap` establece el espacio entre ellas.
+
+Cada color se presenta dentro de una tarjeta (`lip-card`), organizada mediante Flexbox. Se utilizaron propiedades como `flex-direction: column` y `align-items: center` para mantener los elementos centrados y organizados verticalmente.
+
+Las ilustraciones de labios se incorporaron mediante elementos SVG, a los cuales se aplicaron dimensiones mediante la clase `.lips`. Se utilizó `max-width` para evitar que las ilustraciones ocuparan demasiado espacio.
+
+También se estilizaron las etiquetas de los colores (`color-label`) y los botones de cada tarjeta, incluyendo las opciones para bloquear un color y copiar su código HEX.
+
+Para representar visualmente el estado de bloqueo se utilizó el selector `[aria-pressed="true"]`, que permite aplicar un estilo diferente cuando el botón indica que está activado.
+
+### 4.7. Mensajes y paletas guardadas
+
+Se creó la clase `.toast` para mostrar mensajes breves al usuario, como confirmaciones de acciones realizadas dentro de la aplicación.
+
+Para la sección de paletas guardadas se definieron estilos específicos para organizar las combinaciones almacenadas, sus muestras de color y los botones disponibles.
+
+Se utilizó Flexbox para distribuir las muestras y las acciones dentro de cada paleta guardada. También se incorporaron estilos para el mensaje que aparece cuando todavía no existen paletas almacenadas.
+
+### 4.8. Diseño adaptable a diferentes pantallas
+
+Finalmente, se utilizaron media queries para adaptar la distribución de los elementos a diferentes tamaños de pantalla.
+
+Se establecieron dos puntos de ajuste:
+
+- `max-width: 700px`: reduce la cantidad de columnas de las tarjetas de colores de tres a dos y ajusta el tamaño del título principal.
+- `max-width: 440px`: organiza las tarjetas en una sola columna y modifica la distribución de los controles para que ocupen el ancho disponible.
+
+El objetivo de estas reglas es mantener una interfaz organizada y facilitar su utilización en pantallas de menor tamaño.
