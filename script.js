@@ -89,8 +89,10 @@ function createLipCard(color, index) {
     lockButton.type = "button";
     lockButton.classList.add("lock-button");
     lockButton.textContent = lockedColors[index] ? "Unlock" : "Lock";
+    lockButton.title = "Keep this colour when generating a new palette.";
     lockButton.setAttribute("aria-pressed", String(Boolean(lockedColors[index])));
     lockButton.setAttribute("aria-label", `${lockedColors[index] ? "Unlock" : "Lock"} colour ${index + 1}`);
+
     lockButton.addEventListener("click", () => {
         lockedColors[index] = !lockedColors[index];
         lockButton.textContent = lockedColors[index] ? "Unlock" : "Lock";
@@ -98,23 +100,29 @@ function createLipCard(color, index) {
         lockButton.setAttribute("aria-label", `${lockedColors[index] ? "Unlock" : "Lock"} colour ${index + 1}`);
         showMessage(lockedColors[index] ? "Color locked." : "Color unlocked.");
     });
+
     actions.appendChild(lockButton);
 
     const copyButton = document.createElement("button");
     copyButton.type = "button";
     copyButton.classList.add("copy-button");
-    copyButton.textContent = "Copy HEX";
+    copyButton.textContent = currentFormat === "hex" ? "Copy HEX" : "Copy HSL";
+    copyButton.title = `Copy this colour's ${currentFormat.toUpperCase()} code to your clipboard.`;
+
     copyButton.addEventListener("click", async () => {
+        const colorCode = currentFormat === "hex" ? color.hex : color.hsl;
+
         try {
-            await navigator.clipboard.writeText(color.hex);
-            showMessage(`${color.hex} copied to clipboard.`);
+            await navigator.clipboard.writeText(colorCode);
+            showMessage(`${colorCode} copied to clipboard.`);
         } catch (error) {
             showMessage("Clipboard access is unavailable in this browser.");
         }
     });
-    actions.appendChild(copyButton);
 
+    actions.appendChild(copyButton);
     lipCard.appendChild(actions);
+
     return lipCard;
 }
 
@@ -136,6 +144,7 @@ function generatePalette() {
 
     paletteColors = paletteColors.slice(0, numberOfColors);
     lockedColors = lockedColors.slice(0, numberOfColors);
+
     renderPalette();
     showMessage("A fresh palette is ready!");
 }
@@ -166,6 +175,7 @@ function renderSavedPalettes() {
 
         const swatches = document.createElement("div");
         swatches.classList.add("saved-swatches");
+
         savedPalette.colors.forEach(color => {
             const swatch = document.createElement("span");
             swatch.classList.add("saved-swatch");
@@ -173,6 +183,7 @@ function renderSavedPalettes() {
             swatch.title = color.hex;
             swatches.appendChild(swatch);
         });
+
         paletteRow.appendChild(swatches);
 
         const actions = document.createElement("div");
@@ -182,6 +193,8 @@ function renderSavedPalettes() {
         loadButton.type = "button";
         loadButton.classList.add("secondary-button");
         loadButton.textContent = "Load";
+        loadButton.title = "Load this saved colour palette.";
+
         loadButton.addEventListener("click", () => {
             paletteColors = savedPalette.colors;
             lockedColors = paletteColors.map(() => false);
@@ -189,18 +202,22 @@ function renderSavedPalettes() {
             renderPalette();
             showMessage("Saved palette loaded.");
         });
+
         actions.appendChild(loadButton);
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.classList.add("delete-button");
         deleteButton.textContent = "Delete";
+        deleteButton.title = "Delete this saved colour palette.";
+
         deleteButton.addEventListener("click", () => {
             const updatedPalettes = getSavedPalettes().filter(item => item.id !== savedPalette.id);
             localStorage.setItem(storageKey, JSON.stringify(updatedPalettes));
             renderSavedPalettes();
             showMessage("Saved palette deleted.");
         });
+
         actions.appendChild(deleteButton);
 
         paletteRow.appendChild(actions);
@@ -216,6 +233,7 @@ function savePalette() {
 
     const savedPalettes = getSavedPalettes();
     savedPalettes.unshift({ id: Date.now(), colors: paletteColors });
+
     localStorage.setItem(storageKey, JSON.stringify(savedPalettes));
     renderSavedPalettes();
     showMessage("Palette saved!");
@@ -231,5 +249,7 @@ formatOptions.forEach(option => {
 
 generateButton.addEventListener("click", generatePalette);
 saveButton.addEventListener("click", savePalette);
+
 renderSavedPalettes();
 generatePalette();
+
