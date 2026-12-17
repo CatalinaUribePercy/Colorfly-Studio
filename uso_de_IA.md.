@@ -1,0 +1,32 @@
+# 1. Introducción
+
+ColorFly Studio es una aplicación web diseñada para generar paletas de colores aleatorias de manera dinámica e interactiva.
+
+La aplicación permite generar paletas de 6, 8 y 9 colores, ofreciendo dos formatos de visualización: HEX y HSL. La generación de los colores se realiza mediante funciones desarrolladas en JavaScript.
+
+Además, permite bloquear colores específicos para conservarlos mientras se generan nuevas combinaciones. De esta manera, el usuario puede crear diferentes paletas manteniendo los tonos que desea conservar.
+
+La aplicación también incorpora funcionalidades para copiar códigos de color, guardar paletas y recuperar combinaciones previamente almacenadas.
+
+## 2. Planificación y diseño
+
+Desde el inicio, la idea fue desarrollar una aplicación que no solamente cumpliera con la función de generar paletas de colores aleatorias, sino que también tuviera una identidad visual atractiva.
+
+La elección de una estética inspirada en las boutiques de belleza surgió de manera natural. Muchas aplicaciones relacionadas con el mundo de la belleza utilizan combinaciones de colores, ilustraciones y presentaciones visuales mucho más sofisticadas. Me pareció una buena oportunidad para experimentar con ese concepto e incorporarlo al proyecto.
+
+Por esta razón, se eligió una paleta de tonos cálidos y suaves, acompañada de ilustraciones de labios como elemento gráfico principal. La intención fue crear una interfaz que transmitiera una sensación de elegancia, creatividad y cuidado estético, manteniendo al mismo tiempo una navegación sencilla.
+
+El diseño busca que la experiencia de generar combinaciones de colores resulte visualmente agradable y coherente con la identidad de ColorFly Studio.
+## 3. Estructura HTML
+
+El archivo HTML constituye la estructura principal de ColorFly Studio y permite conectar los diferentes recursos utilizados en el proyecto, principalmente los archivos CSS y JavaScript.
+
+Para conectar la hoja de estilos se utilizó el elemento `<link>`, mientras que el archivo JavaScript se incorporó mediante el elemento `<script>`.
+
+La estructura HTML también define los diferentes elementos que componen la interfaz, como el encabezado, el título principal, los textos descriptivos, los controles de selección, los botones y los contenedores donde se muestran las paletas de colores.
+
+Se utilizaron atributos `class` e `id` para identificar los elementos y permitir que fueran seleccionados desde CSS y JavaScript. Por ejemplo, las clases permiten aplicar estilos a grupos de elementos, mientras que los identificadores facilitan el acceso a elementos específicos desde el código JavaScript.
+
+También se utilizaron elementos como `<span>` para agrupar fragmentos de texto, por ejemplo, el nombre de la aplicación y su descripción.
+
+Finalmente, se definieron los botones y controles que permiten al usuario interactuar con la aplicación, como generar paletas, seleccionar la cantidad de colores y cambiar el formato de visualización.
