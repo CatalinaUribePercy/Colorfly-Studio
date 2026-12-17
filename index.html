@@ -24,7 +24,10 @@
             <div class="palette-controls">
                 <div class="control-group">
                     <label for="palette-size">Number of shades:</label>
-                    <select id="palette-size" name="palette-size">
+                    <select
+                        id="palette-size"
+                        name="palette-size"
+                        title="Choose how many colours your palette should contain.">
                         <option value="6">6 shades</option>
                         <option value="8">8 shades</option>
                         <option value="9">9 shades</option>
@@ -34,27 +37,56 @@
                 <fieldset class="format-control">
                     <legend>Color format:</legend>
                     <div class="format-options">
-                        <label><input type="radio" name="color-format" value="hex" checked> HEX</label>
-                        <label><input type="radio" name="color-format" value="hsl"> HSL</label>
+                        <label>
+                            <input type="radio" name="color-format" value="hex" checked>
+                            HEX
+                        </label>
+                        <label>
+                            <input type="radio" name="color-format" value="hsl">
+                            HSL
+                        </label>
                     </div>
                 </fieldset>
 
-                <button id="generate-button" class="primary-button" type="button">Generate Palette</button>
-                <button id="save-button" class="secondary-button" type="button">Save Palette</button>
+                <button
+                    id="generate-button"
+                    class="primary-button"
+                    type="button"
+                    title="Generate a new random colour palette.">
+                    Generate Palette
+                </button>
+
+                <button
+                    id="save-button"
+                    class="secondary-button"
+                    type="button"
+                    title="Save your current palette for later.">
+                    Save Palette
+                </button>
             </div>
 
-            <div id="palette-container" class="palette-container" aria-label="Generated colour palette"></div>
+            <div
+                id="palette-container"
+                class="palette-container"
+                aria-label="Generated colour palette">
+            </div>
+
             <p id="toast" class="toast" role="status" aria-live="polite"></p>
         </section>
 
         <section class="saved-palettes" aria-labelledby="saved-title">
             <h2 id="saved-title">Your saved palettes</h2>
+
             <div id="saved-container" class="saved-container">
-                <p class="empty-message">Your saved palettes will appear here.</p>
+                <p class="empty-message">
+                    Your saved palettes will appear here.
+                </p>
             </div>
         </section>
     </main>
 
-    <footer><p>© 2026 ColorFly Studio. All rights reserved.</p></footer>
+    <footer>
+        <p>© 2026 ColorFly Studio. All rights reserved.</p>
+    </footer>
 </body>
 </html>
